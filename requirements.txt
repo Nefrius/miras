@@ -1,0 +1,32 @@
+# MİRAS - Modül İnceleme ve Raporlama Aracı Sistemi
+# Python Bağımlılıkları
+
+# GUI Framework
+customtkinter==5.2.1
+tkinter-tooltip==2.0.1
+
+# Ağ Tarama
+python-nmap==0.7.1
+scapy==2.5.0
+
+# Raporlama
+weasyprint==60.1  # PDF oluşturma (opsiyonel)
+jinja2==3.1.2     # Template engine
+pandas==2.1.4     # Excel raporları için (opsiyonel)
+openpyxl==3.1.2   # Excel desteği
+
+# Veri İşleme
+requests==2.31.0
+beautifulsoup4==4.12.2
+
+# Sistem
+psutil==5.9.6
+netifaces==0.11.0
+
+# Güvenlik
+cryptography==41.0.7
+
+# Not: Nmap aracının sisteminizde yüklü olması gerekmektedir
+# Windows: https://nmap.org/download.html
+# Linux: sudo apt-get install nmap
+# macOS: brew install nmap

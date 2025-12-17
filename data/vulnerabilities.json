@@ -1,0 +1,271 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2025-12-17",
+    "description": "MİRAS Zafiyet ve CVE Veritabanı"
+  },
+  "port_vulnerabilities": {
+    "21": {
+      "service": "FTP",
+      "risk_level": "KRİTİK",
+      "cve_list": [
+        "CVE-2001-0755",
+        "CVE-2015-1427"
+      ],
+      "description": "FTP protokolü şifresiz veri aktarımı yapar. Kullanıcı adı ve şifre dahil tüm veriler düz metin olarak iletilir.",
+      "owasp": "A02:2021 – Cryptographic Failures",
+      "solution": "SFTP (SSH File Transfer Protocol) veya FTPS (FTP Secure) kullanın. Mümkünse FTP servisini tamamen devre dışı bırakın.",
+      "references": [
+        "https://owasp.org/Top10/A02_2021-Cryptographic_Failures/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2001-0755"
+      ]
+    },
+    "22": {
+      "service": "SSH",
+      "risk_level": "YÜKSEK",
+      "cve_list": [
+        "CVE-2023-38408",
+        "CVE-2018-15473"
+      ],
+      "description": "SSH servisi brute-force ve kullanıcı numaralandırma saldırılarına maruz kalabilir.",
+      "owasp": "A07:2021 – Identification and Authentication Failures",
+      "solution": "Anahtar tabanlı kimlik doğrulama kullanın, fail2ban gibi araçlarla koruma sağlayın, varsayılan 22 portunu değiştirin.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-38408"
+      ]
+    },
+    "23": {
+      "service": "Telnet",
+      "risk_level": "KRİTİK",
+      "cve_list": [
+        "CVE-1999-0619"
+      ],
+      "description": "Telnet şifrelenmemiş uzak erişim protokolüdür. Tüm oturum verisi düz metin olarak iletilir.",
+      "owasp": "A02:2021 – Cryptographic Failures",
+      "solution": "Telnet'i tamamen kapatın ve SSH kullanın.",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/319.html"
+      ]
+    },
+    "80": {
+      "service": "HTTP",
+      "risk_level": "ORTA",
+      "cve_list": [
+        "CWE-319"
+      ],
+      "description": "HTTP şifrelenmemiş web trafiği taşır. Man-in-the-middle saldırılarına açıktır.",
+      "owasp": "A02:2021 – Cryptographic Failures",
+      "solution": "HTTPS kullanın, HSTS başlığı ekleyin, tüm HTTP trafiğini HTTPS'e yönlendirin.",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/319.html"
+      ]
+    },
+    "443": {
+      "service": "HTTPS",
+      "risk_level": "DÜŞÜK",
+      "cve_list": [
+        "CVE-2014-0160"
+      ],
+      "description": "SSL/TLS yapılandırma hataları, eski protokol versiyonları ve zayıf cipher suites risk oluşturabilir.",
+      "owasp": "A02:2021 – Cryptographic Failures",
+      "solution": "TLS 1.2 veya üstü kullanın, güçlü cipher suites yapılandırın, sertifikaları düzenli güncelleyin.",
+      "references": [
+        "https://www.ssllabs.com/ssltest/"
+      ]
+    },
+    "445": {
+      "service": "SMB",
+      "risk_level": "KRİTİK",
+      "cve_list": [
+        "CVE-2017-0144",
+        "CVE-2020-0796"
+      ],
+      "description": "SMB servisi EternalBlue, WannaCry ve diğer ransomware saldırılarında kullanılmıştır.",
+      "owasp": "A06:2021 – Vulnerable and Outdated Components",
+      "solution": "SMBv1'i devre dışı bırakın, Windows güncellemelerini yapın, gereksizse servisi kapatın.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-0144"
+      ]
+    },
+    "3306": {
+      "service": "MySQL",
+      "risk_level": "YÜKSEK",
+      "cve_list": [
+        "CVE-2022-21595",
+        "CVE-2023-21911"
+      ],
+      "description": "MySQL varsayılan yapılandırması ve zayıf şifreler risk oluşturur. SQL injection saldırılarına açık olabilir.",
+      "owasp": "A03:2021 – Injection",
+      "solution": "Sadece localhost'tan erişime izin verin, güçlü şifreler kullanın, prepared statements kullanın.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-21595"
+      ]
+    },
+    "3389": {
+      "service": "RDP",
+      "risk_level": "KRİTİK",
+      "cve_list": [
+        "CVE-2019-0708",
+        "CVE-2019-1181"
+      ],
+      "description": "RDP servisi BlueKeep gibi kritik zafiyetlere ve brute-force saldırılarına maruz kalabilir.",
+      "owasp": "A07:2021 – Identification and Authentication Failures",
+      "solution": "NLA (Network Level Authentication) aktifleştirin, güçlü şifreler kullanın, VPN arkasına alın.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-0708"
+      ]
+    },
+    "5432": {
+      "service": "PostgreSQL",
+      "risk_level": "YÜKSEK",
+      "cve_list": [
+        "CVE-2023-39417",
+        "CVE-2023-39418"
+      ],
+      "description": "PostgreSQL yetkisiz erişim ve SQL injection risklerine maruz kalabilir.",
+      "owasp": "A01:2021 – Broken Access Control",
+      "solution": "pg_hba.conf dosyasını düzenleyin, SSL/TLS kullanın, güçlü kimlik doğrulama uygulayın.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-39417"
+      ]
+    },
+    "27017": {
+      "service": "MongoDB",
+      "risk_level": "YÜKSEK",
+      "cve_list": [
+        "CVE-2021-20329"
+      ],
+      "description": "MongoDB kimlik doğrulama olmadan erişime açık bırakılabilir, veri sızıntısına yol açar.",
+      "owasp": "A01:2021 – Broken Access Control",
+      "solution": "Kimlik doğrulamayı aktifleştirin, bind_ip'yi 127.0.0.1 yapın, güvenlik duvarı kuralları ekleyin.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-20329"
+      ]
+    }
+  },
+  "wifi_vulnerabilities": {
+    "Open": {
+      "risk_level": "KRİTİK",
+      "cve_list": [
+        "CWE-319"
+      ],
+      "description": "Şifresiz WiFi ağları tüm trafiğin izlenmesine olanak tanır.",
+      "solution": "En az WPA2-PSK kullanın, ağı kapatın veya güçlü şifre ile koruyun."
+    },
+    "WEP": {
+      "risk_level": "KRİTİK",
+      "cve_list": [
+        "CVE-2001-0534"
+      ],
+      "description": "WEP şifreleme protokolü dakikalar içinde kırılabilir.",
+      "solution": "WPA2 veya WPA3 kullanın."
+    },
+    "WPA": {
+      "risk_level": "YÜKSEK",
+      "cve_list": [
+        "CVE-2008-1447"
+      ],
+      "description": "WPA protokolü TKIP zafiyetleri içerir.",
+      "solution": "WPA2-PSK veya WPA3'e yükseltin."
+    },
+    "WPA2-PSK": {
+      "risk_level": "ORTA",
+      "cve_list": [
+        "CVE-2017-13077",
+        "CVE-2017-13078"
+      ],
+      "description": "KRACK (Key Reinstallation Attack) saldırısına karşı savunmasız olabilir.",
+      "solution": "Güçlü şifre (16+ karakter) kullanın, cihazları güncelleyin, mümkünse WPA3'e geçin."
+    },
+    "WPA3": {
+      "risk_level": "DÜŞÜK",
+      "cve_list": [],
+      "description": "En güncel ve güvenli WiFi şifreleme standardı.",
+      "solution": "Mevcut yapılandırmayı koruyun, düzenli güvenlik denetimleri yapın."
+    }
+  },
+  "owasp_top_10_2021": {
+    "A01": {
+      "title": "Broken Access Control",
+      "description": "Kullanıcıların yetkilerinin dışında işlem yapabilmesi",
+      "prevention": "En az yetki prensibi, yetkilendirme kontrolleri, güvenli API tasarımı"
+    },
+    "A02": {
+      "title": "Cryptographic Failures",
+      "description": "Hassas verilerin şifrelenmemesi veya zayıf şifreleme",
+      "prevention": "Güçlü şifreleme algoritmaları, TLS/SSL, hassas veri sınıflandırması"
+    },
+    "A03": {
+      "title": "Injection",
+      "description": "SQL, NoSQL, OS komut injection saldırıları",
+      "prevention": "Parametreli sorgular, ORM kullanımı, girdi doğrulama"
+    },
+    "A04": {
+      "title": "Insecure Design",
+      "description": "Güvensiz tasarım ve mimari",
+      "prevention": "Güvenlik odaklı tasarım, tehdit modelleme, güvenli geliştirme yaşam döngüsü"
+    },
+    "A05": {
+      "title": "Security Misconfiguration",
+      "description": "Yanlış güvenlik yapılandırmaları",
+      "prevention": "Güvenli varsayılan ayarlar, otomatik yapılandırma yönetimi, düzenli güncellemeler"
+    },
+    "A06": {
+      "title": "Vulnerable and Outdated Components",
+      "description": "Zafiyetli ve güncel olmayan bileşenler",
+      "prevention": "Düzenli güncellemeler, zafiyet taraması, bileşen envanteri"
+    },
+    "A07": {
+      "title": "Identification and Authentication Failures",
+      "description": "Kimlik doğrulama ve oturum yönetimi zafiyetleri",
+      "prevention": "Çok faktörlü kimlik doğrulama, güçlü şifre politikaları, güvenli oturum yönetimi"
+    },
+    "A08": {
+      "title": "Software and Data Integrity Failures",
+      "description": "Yazılım ve veri bütünlüğü zafiyetleri",
+      "prevention": "Dijital imzalar, güvenilir kaynaklardan indirme, CI/CD güvenliği"
+    },
+    "A09": {
+      "title": "Security Logging and Monitoring Failures",
+      "description": "Yetersiz loglama ve izleme",
+      "prevention": "Kapsamlı loglama, merkezi log yönetimi, anomali tespiti"
+    },
+    "A10": {
+      "title": "Server-Side Request Forgery (SSRF)",
+      "description": "Sunucu taraflı istek sahteciliği",
+      "prevention": "URL doğrulama, beyaz liste kullanımı, ağ segmentasyonu"
+    }
+  },
+  "common_exploits": {
+    "EternalBlue": {
+      "cve": "CVE-2017-0144",
+      "target": "SMB",
+      "severity": "KRİTİK",
+      "description": "Windows SMB protokolündeki uzaktan kod çalıştırma zafiyeti"
+    },
+    "BlueKeep": {
+      "cve": "CVE-2019-0708",
+      "target": "RDP",
+      "severity": "KRİTİK",
+      "description": "Windows RDP servisinde uzaktan kod çalıştırma"
+    },
+    "Heartbleed": {
+      "cve": "CVE-2014-0160",
+      "target": "OpenSSL",
+      "severity": "KRİTİK",
+      "description": "OpenSSL'de bellek okuma zafiyeti"
+    },
+    "KRACK": {
+      "cve": "CVE-2017-13077",
+      "target": "WPA2",
+      "severity": "YÜKSEK",
+      "description": "WPA2 protokolünde anahtar yeniden yükleme saldırısı"
+    },
+    "Shellshock": {
+      "cve": "CVE-2014-6271",
+      "target": "Bash",
+      "severity": "KRİTİK",
+      "description": "Bash shell'de uzaktan kod çalıştırma"
+    }
+  }
+}
