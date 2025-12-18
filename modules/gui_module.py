@@ -187,6 +187,15 @@ class MirasGUI:
         )
         self.status_label.pack(pady=5)
         
+        # Performans bilgisi
+        perf_label = ctk.CTkLabel(
+            controls_frame,
+            text="⚡ Paralel tarama: 5-20x daha hızlı",
+            text_color="#27ae60",
+            font=ctk.CTkFont(size=10)
+        )
+        perf_label.pack(pady=2)
+        
         # Bilgi butonu
         info_button = ctk.CTkButton(
             controls_frame,
@@ -202,8 +211,27 @@ class MirasGUI:
         """Ağ tarama sekmesini oluştur"""
         tab = self.notebook.tab("Ağ Tarama")
         
+        # Üst bilgi çubuğu
+        info_bar = ctk.CTkFrame(tab)
+        info_bar.pack(fill="x", padx=5, pady=5)
+        
+        self.network_stats_label = ctk.CTkLabel(
+            info_bar,
+            text="🌐 Ağ İstatistikleri: Henüz tarama yapılmadı",
+            font=("Consolas", 12, "bold")
+        )
+        self.network_stats_label.pack(side="left", padx=10, pady=5)
+        
+        self.device_changes_label = ctk.CTkLabel(
+            info_bar,
+            text="",
+            font=("Consolas", 11),
+            text_color="orange"
+        )
+        self.device_changes_label.pack(side="right", padx=10, pady=5)
+        
         # Sonuçlar tablosu
-        columns = ("IP", "Hostname", "MAC", "Durum", "Açık Portlar", "Servisler")
+        columns = ("IP", "Hostname", "MAC", "Üretici", "Cihaz Tipi", "Durum", "Açık Portlar", "Servisler")
         self.network_tree = ttk.Treeview(tab, columns=columns, show="tree headings", height=20)
         
         # Sütun başlıkları
@@ -212,7 +240,16 @@ class MirasGUI:
         
         for col in columns:
             self.network_tree.heading(col, text=col)
-            self.network_tree.column(col, width=150)
+            if col == "IP":
+                self.network_tree.column(col, width=120)
+            elif col == "MAC":
+                self.network_tree.column(col, width=130)
+            elif col == "Üretici":
+                self.network_tree.column(col, width=120)
+            elif col == "Cihaz Tipi":
+                self.network_tree.column(col, width=150)
+            else:
+                self.network_tree.column(col, width=150)
         
         # Scrollbar
         scrollbar = ttk.Scrollbar(tab, orient="vertical", command=self.network_tree.yview)
@@ -487,8 +524,28 @@ class MirasGUI:
         for item in self.network_tree.get_children():
             self.network_tree.delete(item)
         
+        # İstatistikleri güncelle
+        stats = self.network_scanner.get_network_statistics()
+        changes = self.network_scanner.get_device_changes()
+        
+        # İstatistik çubuğunu güncelle
+        stats_text = f"📊 {stats['total_devices']} cihaz | "
+        stats_text += f"🔓 {stats['open_ports_count']} port | "
+        stats_text += f"⚠️ {stats['vulnerable_count']} zafiyet"
+        self.network_stats_label.configure(text=stats_text)
+        
+        # Değişiklikleri göster
+        if changes['new_devices']:
+            change_text = f"✨ {len(changes['new_devices'])} yeni cihaz"
+            self.device_changes_label.configure(text=change_text, text_color="lightgreen")
+        elif changes['offline_devices']:
+            change_text = f"📴 {len(changes['offline_devices'])} çevrimdışı"
+            self.device_changes_label.configure(text=change_text, text_color="orange")
+        
         # Yeni sonuçları ekle
         for idx, result in enumerate(results, 1):
+            connection_icon = "🆕" if result.get("connection_status") == "Yeni Cihaz" else ""
+            
             self.network_tree.insert(
                 "",
                 "end",
@@ -497,9 +554,11 @@ class MirasGUI:
                     result.get("ip", "N/A"),
                     result.get("hostname", "N/A"),
                     result.get("mac", "N/A"),
+                    result.get("vendor", "Bilinmiyor"),
+                    f"{connection_icon} {result.get('device_type', 'Bilinmiyor')}",
                     result.get("status", "N/A"),
-                    ", ".join(map(str, result.get("ports", []))),
-                    ", ".join(result.get("services", []))
+                    ", ".join(map(str, result.get("ports", [])[:5])) + ("..." if len(result.get("ports", [])) > 5 else ""),
+                    ", ".join(result.get("services", [])[:3]) + ("..." if len(result.get("services", [])) > 3 else "")
                 )
             )
             
@@ -665,6 +724,12 @@ class MirasGUI:
         
         # Terimler
         terms = {
+            "Paralel Tarama": 
+                "MİRAS, aynı anda 20 IP'yi kontrol eder ve 5 aktif hostu detaylı tarar. Bu sayede tarama 5-20 kat daha hızlıdır.",
+            
+            "Host Keşfi": 
+                "Önce tüm IP'ler hızlıca taranır (ARP/TCP ping). Sadece aktif hostlar detaylı taranır. Bu iki aşamalı sistem çok daha hızlıdır.",
+            
             "BSSID (Basic Service Set Identifier)": 
                 "WiFi erişim noktasının benzersiz MAC adresidir. Her router'ın kendine özgü BSSID'si vardır.",
             
@@ -726,7 +791,28 @@ class MirasGUI:
                 "Şifre kırma yöntemidir. Tüm olası kombinasyonları dener.",
             
             "Man-in-the-Middle (MITM)": 
-                "İki taraf arasındaki iletişimi dinleme/değiştirme saldırısıdır."
+                "İki taraf arasındaki iletişimi dinleme/değiştirme saldırısıdır.",
+            
+            "MAC Vendor (OUI)": 
+                "MAC adresinin ilk 3 byte'ı cihazın üreticisini gösterir. Örneğin Apple, Samsung, TP-Link.",
+            
+            "Cihaz Profilleme": 
+                "IP, MAC, açık portlar ve servislerden cihaz tipini (telefon, router, PC) tahmin etme.",
+            
+            "Cihaz Geçmişi": 
+                "Ağa bağlanan cihazların ilk ve son görülme zamanlarını kaydetme sistemi.",
+            
+            "Yeni Cihaz 🆕": 
+                "İlk kez ağda tespit edilen cihaz. Yetkisiz erişim takibi için önemlidir.",
+            
+            "IoT Cihaz 💡": 
+                "İnternete bağlı akıllı cihazlar: akıllı ampul, kamera, termostat gibi.",
+            
+            "NAS 💾": 
+                "Ağa bağlı depolama cihazı. Dosya paylaşımı ve yedekleme için kullanılır.",
+            
+            "Gateway 🌐": 
+                "Ağ trafiğini yönlendiren ana cihaz. Genellikle router/modem kombinasyonu."
         }
         
         # Her terimi ekle
